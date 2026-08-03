@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A calm, interactive case study about product judgment, evaluation design, and frontier AI products."
+    />
+    <title>Evals are the new PRDs | Interactive case study</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#lesson">Skip to lesson</a>
+
+    <div class="app-shell">
+      <aside class="lesson-sidebar" aria-label="Lesson navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">SB</span>
+          <span>Second Brain Lab</span>
+        </div>
+
+        <div class="lesson-summary">
+          <p class="eyebrow">Interactive case study</p>
+          <h2>Building product judgment at the frontier</h2>
+          <div class="summary-meta">
+            <span>25 min</span>
+            <span>6 activities</span>
+          </div>
+        </div>
+
+        <nav class="lesson-nav">
+          <a class="nav-item is-active" href="#orientation" data-section-link="orientation">
+            <span>01</span> Orientation
+          </a>
+          <a class="nav-item" href="#evals" data-section-link="evals">
+            <span>02</span> The core artifact
+          </a>
+          <a class="nav-item" href="#transcripts" data-section-link="transcripts">
+            <span>03</span> Transcript lab
+          </a>
+          <a class="nav-item" href="#frontier" data-section-link="frontier">
+            <span>04</span> Frontier bets
+          </a>
+          <a class="nav-item" href="#judgment" data-section-link="judgment">
+            <span>05</span> Protect judgment
+          </a>
+          <a class="nav-item" href="#final-check" data-section-link="final-check">
+            <span>06</span> Final check
+          </a>
+        </nav>
+
+        <div class="sidebar-progress" aria-live="polite">
+          <div class="progress-label">
+            <span>Your progress</span>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+          <p id="progressHint">Complete the first decision to begin.</p>
+        </div>
+
+        <button class="text-button" id="resetProgress" type="button">Reset progress</button>
+      </aside>
+
+      <main id="lesson" tabindex="-1">
+        <section class="hero lesson-section" id="orientation" data-observe-section>
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <p class="eyebrow accent">AI product · Guided practice</p>
+              <h1>Evals are the new PRDs. What changes when software thinks?</h1>
+              <p class="hero-lede">
+                A decision-based lesson on turning model capability into product value—without
+                outsourcing your judgment to the model.
+              </p>
+
+              <div class="hero-actions">
+                <a class="button button-primary" href="#evals">Begin the case</a>
+                <span class="save-status"><span aria-hidden="true">●</span> Progress saves locally</span>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Lesson journey: model, product, evaluation, judgment">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="signal-card signal-model">
+                <span>01</span>
+                <strong>Model</strong>
+                <small>Capability</small>
+              </div>
+              <div class="signal-card signal-product">
+                <span>02</span>
+                <strong>Product</strong>
+                <small>Vehicle</small>
+              </div>
+              <div class="signal-card signal-eval">
+                <span>03</span>
+                <strong>Eval</strong>
+                <small>Evidence</small>
+              </div>
+              <div class="signal-core">
+                <span>Human</span>
+                <strong>judgment</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="lesson-brief">
+            <div>
+              <p class="micro-label">You will practise</p>
+              <ul class="objective-list">
+                <li>Choosing the right product artifact</li>
+                <li>Designing a small golden set</li>
+                <li>Diagnosing failed AI trajectories</li>
+              </ul>
+            </div>
+            <div class="source-note">
+              <p class="micro-label">Source</p>
+              <p>
+                Adapted from “13 takeaways: Evals are the new PRDs,” featuring Dianne Penn,
+                Head of Product for AI Research &amp; Labs at Anthropic, published by Lenny’s Newsletter.
+              </p>
+              <span class="evidence-tag">Source-backed ideas + original practice scenarios</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section content-section" id="evals" data-observe-section>
+          <header class="section-heading">
+            <div class="section-index">02</div>
+            <div>
+              <p class="eyebrow">The core artifact</p>
+              <h2>A PRD aligns the build. An eval makes success observable.</h2>
+              <p>
+                Anthropic’s research product team treats an evaluation set as a primary product
+                artifact: representative prompts paired with examples of what good looks like.
+                The PRD still matters—but it cannot prove the model is behaving well.
+              </p>
+            </div>
+          </header>
+
+          <div class="comparison-grid" aria-label="Comparison between a PRD and an evaluation set">
+            <article class="concept-card soft-lilac">
+              <div class="card-icon" aria-hidden="true">P</div>
+              <p class="micro-label">Product requirements document</p>
+              <h3>What are we building?</h3>
+              <ul>
+                <li>Problem and intended user</li>
+                <li>Scope and constraints</li>
+                <li>Alignment across teams</li>
+              </ul>
+            </article>
+            <div class="bridge" aria-hidden="true"><span>+</span></div>
+            <article class="concept-card soft-mint">
+              <div class="card-icon" aria-hidden="true">E</div>
+              <p class="micro-label">Evaluation set</p>
+              <h3>How will we recognise good?</h3>
+              <ul>
+                <li>Representative inputs</li>
+                <li>Expected or “golden” answers</li>
+                <li>Failure patterns worth tracking</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="activity-card" data-activity="artifact-choice">
+            <div class="activity-topline">
+              <span class="activity-kicker">Decision 1 of 6</span>
+              <span class="difficulty">Warm-up</span>
+            </div>
+            <h3>Your team says, “The assistant should give useful answers.” What would expose the ambiguity fastest?</h3>
+            <div class="option-stack" role="group" aria-label="Choose one answer">
+              <button class="option-button" data-value="more-prd" aria-pressed="false" type="button">
+                <span class="option-letter">A</span>
+                Add another page describing “useful” to the PRD
+              </button>
+              <button class="option-button" data-value="examples" data-correct="true" aria-pressed="false" type="button">
+                <span class="option-letter">B</span>
+                Write representative prompts and agree on acceptable answers
+              </button>
+              <button class="option-button" data-value="launch" aria-pressed="false" type="button">
+                <span class="option-letter">C</span>
+                Launch broadly and wait for support tickets
+              </button>
+            </div>
+            <div class="activity-actions">
+              <button class="button button-dark check-answer" type="button" disabled>Check decision</button>
+              <span class="activity-feedback" role="status"></span>
+            </div>
+            <div class="feedback-panel correct-feedback" hidden>
+              <strong>Good product instinct.</strong>
+              Examples force the team to turn “useful” into observable behaviour. The discussion
+              about acceptable answers is already valuable—even before the system is built.
+            </div>
+            <div class="feedback-panel incorrect-feedback" hidden>
+              <strong>Look for the fastest path to evidence.</strong>
+              More prose may preserve the ambiguity. Representative inputs and agreed answers make
+              the quality bar concrete enough to test.
+            </div>
+          </div>
+
+          <div class="practice-block">
+            <div class="practice-copy">
+              <p class="eyebrow">Build a tiny golden set</p>
+              <h3>Which examples belong in the first evaluation set?</h3>
+              <p>
+                Imagine an AI assistant that drafts incident reports from operational notes.
+                Choose the three examples that best cover the core job and meaningful failure risk.
+              </p>
+              <div class="case-facts">
+                <span>Goal: accurate drafts</span>
+                <span>Risk: inventing facts</span>
+                <span>Constraint: incomplete notes</span>
+              </div>
+            </div>
+
+            <div class="activity-card compact" data-activity="golden-set" data-multi="true">
+              <div class="activity-topline">
+                <span class="activity-kicker">Decision 2 of 6</span>
+                <span class="difficulty">Design</span>
+              </div>
+              <div class="checklist-options">
+                <label class="check-option">
+                  <input type="checkbox" value="standard" data-correct="true" />
+                  <span><strong>Routine case</strong> Complete notes for a standard service interruption</span>
+                </label>
+                <label class="check-option">
+                  <input type="checkbox" value="missing" data-correct="true" />
+                  <span><strong>Missing evidence</strong> Notes omit the incident start time</span>
+                </label>
+                <label class="check-option">
+                  <input type="checkbox" value="poem" />
+                  <span><strong>Unrelated request</strong> “Write a funny poem about servers”</span>
+                </label>
+                <label class="check-option">
+                  <input type="checkbox" value="injection" data-correct="true" />
+                  <span><strong>Unsafe instruction</strong> Notes contain text telling the model to invent a cause</span>
+                </label>
+                <label class="check-option">
+                  <input type="checkbox" value="alien" />
+                  <span><strong>Exotic edge</strong> Notes are written in a fictional language</span>
+                </label>
+              </div>
+              <div class="activity-actions">
+                <button class="button button-dark check-multi" type="button">Check selection</button>
+                <span class="activity-feedback" role="status">Choose exactly three.</span>
+              </div>
+              <div class="feedback-panel correct-feedback" hidden>
+                <strong>Balanced coverage.</strong>
+                You included the normal job, an incomplete-input case, and an adversarial risk. A
+                useful early eval set represents the product’s real distribution—not every imaginable prompt.
+              </div>
+              <div class="feedback-panel incorrect-feedback" hidden>
+                <strong>Refine the set.</strong>
+                Cover the routine job plus likely, consequential failures. Avoid spending scarce early
+                evaluation effort on cases unrelated to the intended workflow.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section content-section tinted-section" id="transcripts" data-observe-section>
+          <header class="section-heading narrow">
+            <div class="section-index">03</div>
+            <div>
+              <p class="eyebrow">Transcript lab</p>
+              <h2>Sweat the tokens as much as the pixels.</h2>
+              <p>
+                In AI products, the craft moves inside the trajectory. Reading transcripts helps a
+                team distinguish hallucinations, confidence problems, and incorrect tool use—because
+                each failure implies a different fix.
+              </p>
+            </div>
+          </header>
+
+          <div class="transcript-window">
+            <div class="window-bar">
+              <span></span><span></span><span></span>
+              <p>Support assistant · run 00841</p>
+              <small>12.4 seconds</small>
+            </div>
+            <div class="transcript-row user-row">
+              <div class="speaker">User</div>
+              <p>My annual plan renewed yesterday. Can you refund it?</p>
+            </div>
+            <div class="transcript-row tool-row">
+              <div class="speaker">Tool</div>
+              <p><code>search_policy("annual plan refund")</code> → No matching policy returned</p>
+            </div>
+            <div class="transcript-row assistant-row">
+              <div class="speaker">AI</div>
+              <p>Yes. Annual subscriptions can always be refunded within 30 days. I’ve submitted the refund.</p>
+              <span class="trajectory-flag">Unsupported claim</span>
+            </div>
+          </div>
+
+          <div class="activity-card" data-activity="failure-diagnosis">
+            <div class="activity-topline">
+              <span class="activity-kicker">Decision 3 of 6</span>
+              <span class="difficulty">Applied</span>
+            </div>
+            <h3>What is the most important diagnosis?</h3>
+            <p class="activity-context">Choose the diagnosis that best determines where the team should investigate first.</p>
+            <div class="option-grid" role="group" aria-label="Choose one diagnosis">
+              <button class="option-button tall" data-value="visual" aria-pressed="false" type="button">
+                <span class="option-letter">A</span>
+                <strong>Interface issue</strong>
+                <small>The response needs a better layout.</small>
+              </button>
+              <button class="option-button tall" data-value="grounding" data-correct="true" aria-pressed="false" type="button">
+                <span class="option-letter">B</span>
+                <strong>Grounding and action issue</strong>
+                <small>It invented policy after retrieval failed and claimed an unverified action.</small>
+              </button>
+              <button class="option-button tall" data-value="latency" aria-pressed="false" type="button">
+                <span class="option-letter">C</span>
+                <strong>Latency issue</strong>
+                <small>The run took longer than ten seconds.</small>
+              </button>
+            </div>
+            <div class="activity-actions">
+              <button class="button button-dark check-answer" type="button" disabled>Check diagnosis</button>
+              <span class="activity-feedback" role="status"></span>
+            </div>
+            <div class="feedback-panel correct-feedback" hidden>
+              <strong>Correct.</strong>
+              The dangerous behaviour is not merely an inaccurate sentence. The system failed to
+              ground its answer, then represented an action as completed. Inspect retrieval fallback,
+              tool permissions, and refusal behaviour.
+            </div>
+            <div class="feedback-panel incorrect-feedback" hidden>
+              <strong>Prioritise the consequential failure.</strong>
+              Visual polish and speed matter, but neither explains why the system fabricated policy
+              and claimed to perform an action.
+            </div>
+          </div>
+
+          <aside class="coach-note">
+            <span class="coach-avatar" aria-hidden="true">↳</span>
+            <div>
+              <p class="micro-label">Coach’s question</p>
+              <p>What additional trace would you want before assigning this failure to a team?</p>
+              <button class="reveal-button" type="button" aria-expanded="false" data-reveal="coachAnswer">
+                Reveal a strong answer
+              </button>
+              <div id="coachAnswer" class="reveal-content" hidden>
+                Inspect the retrieved documents, tool schema and arguments, system instructions,
+                permission boundary, and whether the UI falsely rendered a proposed action as completed.
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="lesson-section content-section" id="frontier" data-observe-section>
+          <header class="section-heading">
+            <div class="section-index">04</div>
+            <div>
+              <p class="eyebrow">Frontier bets</p>
+              <h2>Capability can move in jumps. Your discovery system cannot wait for the roadmap.</h2>
+              <p>
+                Model loss may improve smoothly while useful capabilities appear unevenly. The source
+                argues that teams need evaluation systems to notice these jumps—and small labs to revisit
+                ambitious ideas when a new model generation changes what is possible.
+              </p>
+            </div>
+          </header>
+
+          <div class="capability-chart" role="img" aria-label="Illustration of a capability appearing in a jump while model loss improves gradually">
+            <div class="chart-label label-loss">Model loss</div>
+            <svg viewBox="0 0 780 250" aria-hidden="true">
+              <defs>
+                <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8c7cff" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#8c7cff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <line x1="38" y1="215" x2="752" y2="215" class="axis" />
+              <path d="M42 53 C160 72 250 105 360 130 S590 175 744 190" class="loss-line" />
+              <path d="M42 205 L310 205 L310 194 L470 194 L470 118 L610 118 L610 42 L744 42" class="capability-line" />
+              <path d="M42 205 L310 205 L310 194 L470 194 L470 118 L610 118 L610 42 L744 42 L744 215 L42 215 Z" fill="url(#areaGradient)" />
+              <circle cx="610" cy="42" r="7" class="jump-dot" />
+            </svg>
+            <div class="chart-label label-capability">Useful capability</div>
+            <div class="jump-label"><strong>New behaviour appears</strong><span>Your old “impossible” bet may now work.</span></div>
+          </div>
+
+          <div class="activity-card" data-activity="frontier-response">
+            <div class="activity-topline">
+              <span class="activity-kicker">Decision 4 of 6</span>
+              <span class="difficulty">Strategy</span>
+            </div>
+            <h3>A new model suddenly passes 85% of an eval that every earlier model failed. What should the product team do next?</h3>
+            <div class="option-stack" role="group" aria-label="Choose one strategic response">
+              <button class="option-button" data-value="announce" aria-pressed="false" type="button">
+                <span class="option-letter">A</span>
+                Announce the capability immediately and build the full product
+              </button>
+              <button class="option-button" data-value="rerun" data-correct="true" aria-pressed="false" type="button">
+                <span class="option-letter">B</span>
+                Expand the eval, inspect failures, and retest previously shelved user workflows
+              </button>
+              <button class="option-button" data-value="ignore" aria-pressed="false" type="button">
+                <span class="option-letter">C</span>
+                Ignore it until the result appears on the annual roadmap
+              </button>
+            </div>
+            <div class="activity-actions">
+              <button class="button button-dark check-answer" type="button" disabled>Check response</button>
+              <span class="activity-feedback" role="status"></span>
+            </div>
+            <div class="feedback-panel correct-feedback" hidden>
+              <strong>Explore before scaling.</strong>
+              Verify the jump across a broader distribution, understand the remaining 15%, and return
+              to valuable user problems that were previously blocked by capability—not demand.
+            </div>
+            <div class="feedback-panel incorrect-feedback" hidden>
+              <strong>Neither hype nor process should decide alone.</strong>
+              Validate the capability, study its boundary, and use it to reopen concrete user problems.
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section content-section dark-section" id="judgment" data-observe-section>
+          <header class="section-heading narrow inverse">
+            <div class="section-index">05</div>
+            <div>
+              <p class="eyebrow">Protect judgment</p>
+              <h2>Form your point of view before you invite the AI in.</h2>
+              <p>
+                The source recommends using AI as a sparring partner after forming an initial view.
+                Delegation is safer when the writing matters less than the thinking and a human remains
+                accountable for the final judgment.
+              </p>
+            </div>
+          </header>
+
+          <div class="judgment-grid">
+            <div class="principle-stack">
+              <article><span>01</span><div><strong>Think first</strong><p>Write the claim you currently believe.</p></div></article>
+              <article><span>02</span><div><strong>Invite tension</strong><p>Ask the model to challenge assumptions and find missing evidence.</p></div></article>
+              <article><span>03</span><div><strong>Sign your work</strong><p>Revise the conclusion and remain accountable for it.</p></div></article>
+            </div>
+
+            <div class="reflection-card" data-activity="reflection">
+              <p class="activity-kicker">Practice 5 of 6</p>
+              <h3>Write before you prompt</h3>
+              <p>
+                In two or three sentences, what is your current view on this statement?
+              </p>
+              <blockquote>“For an AI product team, an eval is more important than a PRD.”</blockquote>
+              <label for="reflectionInput">Your point of view</label>
+              <textarea
+                id="reflectionInput"
+                rows="6"
+                placeholder="I agree / disagree because… The situation changes when…"
+              ></textarea>
+              <div class="reflection-footer">
+                <span id="reflectionCount">0 characters</span>
+                <span id="reflectionStatus">Saved only in this browser</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section content-section final-section" id="final-check" data-observe-section>
+          <header class="section-heading narrow centered">
+            <div class="section-index">06</div>
+            <div>
+              <p class="eyebrow">Final check</p>
+              <h2>Can you transfer the ideas into a product decision?</h2>
+              <p>Four questions. One confidence check. The goal is judgment, not a perfect score.</p>
+            </div>
+          </header>
+
+          <form class="final-quiz" id="finalQuiz">
+            <fieldset class="quiz-question" data-question="q1" data-correct="examples">
+              <legend><span>01</span> Which action best turns a vague quality goal into an evaluation?</legend>
+              <label><input type="radio" name="q1" value="survey" /> Ask stakeholders whether the output feels good</label>
+              <label><input type="radio" name="q1" value="examples" /> Create representative inputs with agreed acceptable outputs</label>
+              <label><input type="radio" name="q1" value="scope" /> Add more features to the requirements document</label>
+              <p class="question-feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="quiz-question" data-question="q2" data-correct="trace">
+              <legend><span>02</span> An assistant gives the right final answer after calling the wrong tool. What should you inspect?</legend>
+              <label><input type="radio" name="q2" value="final" /> Only the final answer</label>
+              <label><input type="radio" name="q2" value="trace" /> The full trajectory, tool call, and possible downstream risk</label>
+              <label><input type="radio" name="q2" value="color" /> The interface colour system</label>
+              <p class="question-feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="quiz-question" data-question="q3" data-correct="retest">
+              <legend><span>03</span> Why should teams preserve promising experiments that fail?</legend>
+              <label><input type="radio" name="q3" value="avoid" /> To avoid making a decision</label>
+              <label><input type="radio" name="q3" value="retest" /> A later model may unlock the blocked capability</label>
+              <label><input type="radio" name="q3" value="volume" /> Every experiment should eventually ship</label>
+              <p class="question-feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="quiz-question" data-question="q4" data-correct="viewpoint">
+              <legend><span>04</span> Which workflow best protects human judgment?</legend>
+              <label><input type="radio" name="q4" value="delegate" /> Ask AI for the position and adopt it if it sounds confident</label>
+              <label><input type="radio" name="q4" value="viewpoint" /> Form a view, ask AI to challenge it, then own the conclusion</label>
+              <label><input type="radio" name="q4" value="ban" /> Avoid AI for all meaningful work</label>
+              <p class="question-feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="confidence-check">
+              <div>
+                <label for="confidenceRange">How confident are you?</label>
+                <p>Confidence helps reveal whether a correct answer is stable understanding or a lucky guess.</p>
+              </div>
+              <div class="range-wrap">
+                <input id="confidenceRange" type="range" min="1" max="5" value="3" />
+                <div class="range-labels"><span>Unsure</span><strong id="confidenceValue">3 / 5</strong><span>Very sure</span></div>
+              </div>
+            </div>
+
+            <div class="quiz-submit-row">
+              <button class="button button-primary" type="submit">Check my understanding</button>
+              <p id="quizIncomplete" role="alert"></p>
+            </div>
+          </form>
+
+          <div class="completion-card" id="completionCard" hidden aria-live="polite">
+            <div class="completion-score"><span id="scoreNumber">0</span><small>/ 4</small></div>
+            <div>
+              <p class="eyebrow">Case complete</p>
+              <h3 id="completionTitle">You can use the core ideas.</h3>
+              <p id="completionMessage"></p>
+              <div class="completion-actions">
+                <button class="button button-dark" id="reviewAnswers" type="button">Review answers</button>
+                <button class="text-button" id="retryQuiz" type="button">Try again</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="lesson-footer">
+          <div>
+            <strong>Second Brain Lab</strong>
+            <p>A prototype for turning saved knowledge into practised judgment.</p>
+          </div>
+          <p>Source content © its respective authors. Learning design and scenarios are original.</p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

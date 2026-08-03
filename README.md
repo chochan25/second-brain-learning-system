@@ -43,6 +43,33 @@ The user then decides:
 - Should this be practiced?
 - Is this valuable enough to become a reusable skill?
 
+## Interactive Learning Prototype
+
+The repository now includes a dependency-free HTML learning experience that turns a saved source into guided practice rather than a passive summary.
+
+The first prototype explores AI product judgment through the idea that “evals are the new PRDs.” It includes:
+
+- Product decision exercises with immediate feedback
+- A small golden-set design activity
+- AI transcript and failure diagnosis
+- A written reflection saved in the browser
+- A confidence-aware final quiz
+- Local progress persistence
+
+After cloning the repository, open [`prototype/anthropic-product-judgment/index.html`](prototype/anthropic-product-judgment/index.html) directly, or serve it locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit:
+
+```text
+http://localhost:8000/prototype/anthropic-product-judgment/
+```
+
+The prototype requires no framework, build step, API key, external font, or network request.
+
 ## Who Can Use This
 
 This project is not limited to Codex.
@@ -68,7 +95,9 @@ Preview first. Do not save until I approve.
 
 Markdown keeps the system simple, portable, and inspectable.
 
-The first version does not need a web app, database, vector store, or automation layer. It needs a strong learning loop and a clear human review gate.
+Markdown remains the durable source of truth. Selected high-value notes can also become interactive HTML learning experiences for practice and sharing.
+
+The system still does not require a web app, database, vector store, or automation layer. It needs a strong learning loop and a clear human review gate.
 
 This makes the system easy to use inside Codex or any AI coding assistant:
 
@@ -85,6 +114,7 @@ input
 -> learning preview
 -> save decision
 -> Markdown note
+-> optional interactive lesson
 -> skill candidate decision
 -> optional SKILL.md
 ```
@@ -146,6 +176,12 @@ Not every note becomes a skill.
 │   └── templates/
 │       ├── source-learning-note.md
 │       └── skill-candidate-review.md
+├── prototype/
+│   └── anthropic-product-judgment/
+│       ├── index.html
+│       ├── styles.css
+│       ├── script.js
+│       └── README.md
 └── .gitignore
 ```
 
@@ -161,11 +197,13 @@ Completed so far:
 - Tested GitHub repo breakdowns.
 - Tested YouTube transcript extraction using `youtube-transcript-api`.
 - Designed a human loop before saving notes or creating skills.
+- Built a light-mode interactive HTML case study with decisions, reflection, quiz feedback, and local progress.
 
 Next ideas:
 
 - Save real example notes.
-- Add a beautiful HTML quiz format.
+- Test the interactive case study with learners.
+- Generate future HTML lessons from structured Markdown.
 - Create a first real skill candidate.
 - Add optional transcript fallback methods for YouTube.
 - Turn selected learning notes into portfolio-ready projects.
