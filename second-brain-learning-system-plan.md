@@ -4,9 +4,9 @@
 
 This is a Codex-first learning workflow for turning AI, technology, innovation, and product materials into practical understanding.
 
-The purpose is not to save every link. The purpose is to help busy professionals process high-signal material, understand it in plain English, identify real-world use cases, apply it to their work, and selectively turn strong patterns into reusable AI skills.
+The purpose is not to save every link. The purpose is to help busy professionals process high-signal material, understand it in plain English, identify real-world use cases, apply it to their work, practise important decisions, and selectively turn strong patterns into reusable AI skills.
 
-V1 uses Codex chat plus Markdown files. There is no web app, CLI, database, vector store, or automation yet.
+V1 uses Codex chat, Markdown files, and optional dependency-free interactive HTML lessons. There is no hosted web app, CLI, database, vector store, or automated publishing layer yet.
 
 ## Product Problem
 
@@ -18,7 +18,8 @@ The real need is not "summarize this." The real need is:
 - Show why it matters.
 - Translate it into real user problems and use cases.
 - Help me apply it in my workflow.
-- Help me decide if it is worth saving, practicing, or turning into a reusable skill.
+- Help me practise the decisions, not only remember the ideas.
+- Help me decide if it is worth saving, turning into an interactive lesson, or becoming a reusable skill.
 
 ## Target User
 
@@ -34,7 +35,13 @@ The system should especially support technical AI PM and founding AI PM growth:
 ## V1 Workflow
 
 ```text
-input -> Codex analysis preview -> save decision -> saved Markdown note -> skill candidate decision -> optional skill candidate
+input
+-> Codex analysis preview
+-> save decision
+-> saved Markdown note
+-> optional interactive HTML lesson
+-> optional skill candidate
+-> optional final skill
 ```
 
 ### 1. Input
@@ -107,7 +114,25 @@ If the user says yes, Codex creates a Markdown note in:
 learning-vault/saved-notes/
 ```
 
-### 4. Skill Candidate Gate
+### 4. Interactive HTML Lesson Gate
+
+After saving, Codex asks:
+
+```text
+Do you want to turn this into an interactive HTML learning lesson?
+```
+
+The user may approve saving and HTML creation in the same response. HTML is never created automatically for every note.
+
+If the user approves, Codex creates a short lesson brief and transforms selected ideas into a designed practice experience under:
+
+```text
+learning-vault/interactive-lessons/<lesson-slug>/
+```
+
+The default output is a self-contained HTML/CSS/JavaScript lesson that runs locally without an API or build step.
+
+### 5. Skill Candidate Gate
 
 After saving a note, Codex asks:
 
@@ -124,6 +149,32 @@ learning-vault/skill-candidates/
 ```
 
 Final `SKILL.md` creation requires a separate explicit approval after review.
+
+## Interactive HTML Lesson Standard
+
+The HTML lesson is not a decorative copy of the Markdown note. It should make the learner act.
+
+Default lesson structure:
+
+1. Title, source, estimated time, and learning objectives
+2. Concise explanation of the central mental model
+3. Visual comparison, flow, or worked example where useful
+4. At least three applied decisions, scenarios, or diagnoses
+5. Written reflection or explain-back prompt
+6. Final transfer quiz with explanatory feedback
+7. Confidence assessment
+8. Completion summary and next practice action
+
+Default product direction:
+
+- Calm, premium, light-mode, and desktop-first
+- HTML, CSS, and JavaScript without runtime dependencies
+- Local progress persistence with a reset control
+- Keyboard access, visible focus, readable contrast, and reduced-motion support
+- Clear distinction between source-backed ideas and original practice scenarios
+- Visible source attribution
+
+User-provided inspiration overrides the default visual direction when supplied.
 
 ## Source Priorities
 
@@ -236,6 +287,10 @@ This section exists to reduce AI slop and prevent the note from sounding more ce
 - Saving every note can turn the vault into clutter.
 - Turning every note into a skill can make the skill library noisy.
 - Generic summaries can creep in unless the use-case and application sections stay mandatory.
+- Decorative HTML can add production cost without improving learning.
+- Incorrect quiz feedback can reinforce misconceptions.
+- Browser storage may be unavailable or cleared, so the lesson must still work without persistence.
+- Source attribution can become unclear when original activities are mixed with source-backed claims.
 
 ## Success Criteria
 
@@ -244,16 +299,35 @@ V1 is successful when:
 - The user can paste one source into Codex and receive a useful learning preview.
 - The user can reject the source without saving anything.
 - The user can approve a source and save it as a Markdown learning note.
+- The user can independently approve or reject an interactive HTML lesson.
+- An approved HTML lesson contains applied decisions, feedback, reflection, and transfer rather than only reformatted content.
+- The HTML lesson runs locally without an API, build tool, or external dependency.
 - The user can promote only selected notes into skill candidates.
 - GitHub/code material becomes understandable in layman terms.
 - Every saved note includes real-world use cases and workflow application.
 
+## Product Roadmap
+
+### V1 — Complete
+
+Beautiful offline HTML lessons with quizzes, scenarios, explanatory feedback, reflection, confidence checks, and saved browser progress.
+
+### V2 — Planned
+
+AI-powered coaching that can evaluate written reasoning, ask follow-up questions, personalise feedback, and adapt activity difficulty.
+
+### V3 — Planned
+
+A learning dashboard with spaced review, progress across lessons, and useful connections between related notes and lessons.
+
 ## Out Of Scope For V1
 
-- Web app
+- Hosted multi-user web app
 - CLI
 - Database
 - Vector memory
+- Automatic HTML generation without human review
+- User accounts, cloud progress sync, analytics, or an AI feedback API
 - Automatic YouTube transcript retrieval
 - LinkedIn scraping
 - Automatic skill creation

@@ -73,13 +73,38 @@ The agent should produce a learning preview with:
 - Confidence and uncertainty notes
 - Human review decision
 
+After the user approves saving, the agent can also create an interactive HTML lesson when explicitly approved. The default V1 lesson includes applied scenarios, explanatory feedback, reflection, a confidence check, a final transfer quiz, and locally saved progress.
+
 ## Important Usage Rules
 
 - Preview first.
 - Do not save automatically.
+- Do not create an HTML lesson automatically.
 - Do not turn every note into a skill.
 - Use `Source-backed`, `Inference`, and `Uncertain` labels.
 - For YouTube transcripts, summarize and transform. Do not paste full copyrighted transcripts.
+
+## Optional V1 Interactive Lesson
+
+After approving a note, use:
+
+```text
+Turn this approved learning note into an interactive HTML lesson.
+Use the Second Brain Learning System's V1 standard.
+Keep Markdown as the source of truth.
+```
+
+The standard output location is:
+
+```text
+learning-vault/interactive-lessons/<lesson-slug>/
+```
+
+The repository includes a completed V1 example under:
+
+```text
+v1/anthropic-product-judgment/
+```
 
 ## Updating The Skill
 

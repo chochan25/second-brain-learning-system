@@ -1,4 +1,4 @@
 interface:
   display_name: "Second Brain Learning"
-  short_description: "Convert sources into applied learning notes."
-  default_prompt: "Use $second-brain-learning to turn this source into a learning preview. Do not save until I approve."
+  short_description: "Turn sources into notes and interactive lessons."
+  default_prompt: "Use $second-brain-learning to turn this source into a learning preview, then ask before saving or creating an interactive HTML lesson."

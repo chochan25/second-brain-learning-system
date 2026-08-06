@@ -250,7 +250,11 @@
 
   document.querySelector("#resetProgress").addEventListener("click", () => {
     if (!window.confirm("Reset all answers, reflection, and completion progress for this lesson?")) return;
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Reset still works for this session when storage is blocked.
+    }
     window.location.reload();
   });
 

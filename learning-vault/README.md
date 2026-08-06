@@ -10,6 +10,7 @@ It is not a dumping ground for every link. Codex should first create an analysis
 learning-vault/
   inbox/
   saved-notes/
+  interactive-lessons/
   skill-candidates/
   templates/
 ```
@@ -17,7 +18,12 @@ learning-vault/
 ## Workflow
 
 ```text
-input -> preview in Codex chat -> save decision -> Markdown note -> skill candidate decision
+input
+-> preview in Codex chat
+-> save decision
+-> Markdown note
+-> optional interactive HTML lesson
+-> optional skill candidate
 ```
 
 ### 1. Give Codex A Source
@@ -80,7 +86,31 @@ learning-vault/saved-notes/
 
 If no, do not create a file.
 
-### 4. Human Skill Gate
+### 4. Human Interactive Lesson Gate
+
+After a note is saved, Codex asks:
+
+```text
+Do you want to turn this into an interactive HTML learning lesson?
+```
+
+If yes, create a lesson brief from:
+
+```text
+learning-vault/templates/interactive-lesson-brief.md
+```
+
+Then create the approved lesson under:
+
+```text
+learning-vault/interactive-lessons/<lesson-slug>/
+```
+
+The default V1 lesson is a calm, premium, light-mode, desktop-first HTML/CSS/JavaScript experience with applied decisions, feedback, reflection, confidence assessment, a final transfer quiz, and locally saved progress.
+
+If no, keep the Markdown note without creating HTML.
+
+### 5. Human Skill Gate
 
 After a note is saved, Codex asks:
 
@@ -95,6 +125,8 @@ learning-vault/skill-candidates/
 ```
 
 Do not create a final `SKILL.md` without explicit approval.
+
+The interactive lesson gate and skill gate are independent. A note can become either, both, or neither.
 
 ## Source-Type Defaults
 
@@ -128,6 +160,23 @@ A saved note should help the user answer:
 - What problem does it solve?
 - How can I apply it?
 - What could I build or share from it?
-- Is it worth practicing or turning into a skill?
+- Is it worth practising through an interactive lesson?
+- Is it worth turning into a skill?
 
 If the note cannot answer these, it should probably not be saved.
+
+## Interactive Lesson Quality Standard
+
+An HTML lesson should make the learner act rather than merely reread formatted content.
+
+Require:
+
+- Visible source attribution
+- Clear separation between source-backed ideas and original scenarios
+- At least three applied interactions
+- Explanatory feedback, not only correct/incorrect states
+- Reflection or explain-back practice
+- Final transfer quiz and confidence check
+- Keyboard access, visible focus, and readable contrast
+- Local operation without an API or build step by default
+- Progress persistence that fails safely when browser storage is unavailable

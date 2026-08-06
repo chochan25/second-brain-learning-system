@@ -1,12 +1,16 @@
 # Second Brain Learning System
 
+> **Current release: V1 — beautiful offline HTML learning with applied activities and saved progress.**
+
+**Start here:** [Explore the completed V1](v1/README.md) · [Run the interactive case study](#v1-interactive-html-learning) · [See the roadmap](#product-roadmap)
+
 AI is moving faster than most people can realistically learn.
 
 Every week there are new GitHub repos, YouTube videos, LinkedIn posts, papers, articles, demos, and tools. The problem is not that learning material is missing. The problem is that most of it becomes passive backlog: saved links, half-read notes, shallow summaries, and ideas that never become usable judgment.
 
-This project is an early attempt to build a practical second brain for AI learning.
+This project is an open-source V1 of a practical second brain for AI learning.
 
-The goal is not to summarize more content. The goal is to turn useful sources into understanding, real-world use cases, applied quizzes, project ideas, and reusable skills.
+The goal is not to summarize more content. The goal is to turn useful sources into understanding, real-world use cases, applied quizzes, interactive learning experiences, project ideas, and reusable skills.
 
 ## Problem Statement
 
@@ -19,7 +23,7 @@ Busy professionals who want to keep up with AI often face three problems:
 AI learning needs a better loop:
 
 ```text
-source -> understanding -> use cases -> application -> quiz -> skill candidate
+source -> understanding -> use cases -> application -> interactive practice -> skill candidate
 ```
 
 ## What This Project Does
@@ -40,14 +44,16 @@ Each source is first analyzed as a preview. Nothing is saved automatically.
 The user then decides:
 
 - Should this become a Markdown learning note?
-- Should this be practiced?
+- Is it valuable enough to become an interactive HTML lesson?
 - Is this valuable enough to become a reusable skill?
 
-## Interactive Learning Prototype
+## V1: Interactive HTML Learning
 
-The repository now includes a dependency-free HTML learning experience that turns a saved source into guided practice rather than a passive summary.
+Selected learning notes can now become dependency-free HTML lessons that turn saved knowledge into guided practice rather than passive rereading.
 
-The first prototype explores AI product judgment through the idea that “evals are the new PRDs.” It includes:
+HTML is an explicit human-approved output. It is not generated for every source. Markdown remains the durable source of truth; HTML becomes the designed practice and presentation layer.
+
+The first V1 lesson explores AI product judgment through the idea that “evals are the new PRDs.” It includes:
 
 - Product decision exercises with immediate feedback
 - A small golden-set design activity
@@ -56,7 +62,7 @@ The first prototype explores AI product judgment through the idea that “evals 
 - A confidence-aware final quiz
 - Local progress persistence
 
-After cloning the repository, open [`prototype/anthropic-product-judgment/index.html`](prototype/anthropic-product-judgment/index.html) directly, or serve it locally:
+After cloning the repository, open [`v1/anthropic-product-judgment/index.html`](v1/anthropic-product-judgment/index.html) directly, or serve it locally:
 
 ```bash
 python3 -m http.server 8000
@@ -65,10 +71,10 @@ python3 -m http.server 8000
 Then visit:
 
 ```text
-http://localhost:8000/prototype/anthropic-product-judgment/
+http://localhost:8000/v1/anthropic-product-judgment/
 ```
 
-The prototype requires no framework, build step, API key, external font, or network request.
+The V1 lesson requires no framework, build step, API key, external font, or network request.
 
 ## Who Can Use This
 
@@ -114,9 +120,9 @@ input
 -> learning preview
 -> save decision
 -> Markdown note
--> optional interactive lesson
--> skill candidate decision
--> optional SKILL.md
+-> optional interactive HTML lesson gate
+-> optional skill candidate gate
+-> optional final SKILL.md gate
 ```
 
 ### 1. Input
@@ -152,7 +158,15 @@ The user decides whether the source is worth saving.
 
 Not every source becomes a note.
 
-### 4. Human Skill Gate
+### 4. Human Interactive Lesson Gate
+
+After saving, the user decides whether the learning is valuable enough to practise through a designed HTML experience.
+
+An approved lesson should include applied decisions, explanatory feedback, reflection, transfer questions, confidence assessment, and visible source attribution.
+
+Not every note becomes an HTML lesson.
+
+### 5. Human Skill Gate
 
 The user decides whether a saved note is repeatable and valuable enough to become a skill candidate.
 
@@ -169,14 +183,18 @@ Not every note becomes a skill.
 ├── skills/
 │   └── second-brain-learning/
 │       ├── SKILL.md
-│       └── agents/
-│           └── openai.yaml
+│       ├── agents/
+│       │   └── openai.yaml
+│       └── references/
+│           └── interactive-html.md
 ├── learning-vault/
 │   ├── README.md
 │   └── templates/
+│       ├── interactive-lesson-brief.md
 │       ├── source-learning-note.md
 │       └── skill-candidate-review.md
-├── prototype/
+├── v1/
+│   ├── README.md
 │   └── anthropic-product-judgment/
 │       ├── index.html
 │       ├── styles.css
@@ -185,9 +203,9 @@ Not every note becomes a skill.
 └── .gitignore
 ```
 
-## Current Status
+## V1 Status
 
-This is an early working system design.
+V1 is a working release with a Markdown learning workflow, explicit human gates, a reusable Codex skill, and an interactive HTML lesson standard.
 
 Completed so far:
 
@@ -198,12 +216,28 @@ Completed so far:
 - Tested YouTube transcript extraction using `youtube-transcript-api`.
 - Designed a human loop before saving notes or creating skills.
 - Built a light-mode interactive HTML case study with decisions, reflection, quiz feedback, and local progress.
+- Added an explicit interactive HTML gate and reusable lesson quality standard to the workflow and Codex skill.
+
+## Product Roadmap
+
+### V1 — Complete
+
+Beautiful offline HTML lessons with quizzes, scenarios, explanatory feedback, reflection, confidence checks, and saved browser progress.
+
+### V2 — Planned
+
+AI-powered coaching that can evaluate written reasoning, ask follow-up questions, and adapt activity difficulty.
+
+### V3 — Planned
+
+A learning dashboard with spaced review, progress across lessons, and connections between related ideas.
 
 Next ideas:
 
 - Save real example notes.
-- Test the interactive case study with learners.
-- Generate future HTML lessons from structured Markdown.
+- Test V1 interactive lessons with learners.
+- Create more HTML lessons from approved notes using the shared lesson standard.
+- Automate structured Markdown-to-HTML generation only after the manual workflow is validated.
 - Create a first real skill candidate.
 - Add optional transcript fallback methods for YouTube.
 - Turn selected learning notes into portfolio-ready projects.

@@ -1,19 +1,27 @@
 ---
 name: second-brain-learning
-description: Turn GitHub repos, YouTube videos, transcripts, LinkedIn posts, articles, screenshots, and raw notes into practical second-brain learning previews with plain-English explanations, real-world use cases, applied quizzes, project ideas, source-confidence labels, and human save/skill gates. Use when the user asks to learn from a source, build a learning note, convert AI material into applied understanding, or decide whether a source should become a Markdown note or reusable skill.
+description: Turn GitHub repos, YouTube videos, transcripts, LinkedIn posts, articles, screenshots, and raw notes into practical learning previews, Markdown notes, applied quizzes, interactive HTML lessons, project ideas, and skill candidates through explicit human gates. Use when the user asks to learn from a source, build a second-brain note, create a designed learning experience, practise an idea through interactive activities, or decide whether learning should become a reusable skill.
 ---
 
 # Second Brain Learning
 
 ## Core Rule
 
-Create a learning preview first. Do not save a Markdown note, create a skill candidate, or write a `SKILL.md` unless the user explicitly approves that next gate.
+Create a learning preview first. Do not save a note, create an interactive HTML lesson, create a skill candidate, or write a final `SKILL.md` unless the user explicitly approves that output.
 
 Use this flow:
 
 ```text
-source -> learning preview -> ask to save -> saved note -> ask skill candidate -> optional skill
+source
+-> learning preview
+-> save gate
+-> Markdown note
+-> optional HTML lesson gate
+-> optional skill candidate gate
+-> optional final skill gate
 ```
+
+Markdown is the durable source of truth. HTML is the optional practice and presentation layer.
 
 ## Source Handling
 
@@ -93,9 +101,35 @@ Do you want to save this as a Markdown learning note?
 
 If yes, create a focused note using the local learning-vault template if present. If no, do not save.
 
+## Interactive HTML Gate
+
+After the user approves a note, ask:
+
+```text
+Do you want to turn this into an interactive HTML learning lesson?
+```
+
+The user may approve saving and HTML creation together. Do not build HTML from every note automatically.
+
+If approved:
+
+1. Read `references/interactive-html.md`.
+2. Use the local interactive lesson brief template when present.
+3. Ask for design inspiration only when it would materially change the result; otherwise use the default design direction.
+4. Build a focused lesson from selected ideas rather than reproducing the entire source.
+5. Verify content, interactions, accessibility, and desktop layout before delivery.
+
+Default to a dependency-free HTML/CSS/JavaScript lesson saved under:
+
+```text
+learning-vault/interactive-lessons/<lesson-slug>/
+```
+
+Use another destination when the user requests it or the repository already has a stronger convention.
+
 ## Skill Gate
 
-After saving, ask:
+After saving, independently ask:
 
 ```text
 Is this worth turning into a skill candidate?
@@ -114,5 +148,6 @@ A useful output should help the user answer:
 - Who would use it?
 - What real problem does it solve?
 - How can I apply it?
+- Can I practise the important decisions rather than only reread them?
 - What project or public learning angle could come from it?
-- Is it worth saving, practicing, or turning into a skill?
+- Is it worth saving, turning into an interactive lesson, practising, or turning into a skill?

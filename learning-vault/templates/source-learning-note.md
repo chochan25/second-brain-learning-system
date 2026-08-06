@@ -71,6 +71,16 @@ Explain how this changes how I work, build, think, research, prompt, evaluate, o
 
 Describe one small practical project inspired by this source.
 
+## Interactive Lesson Candidate
+
+Complete this only when the learning would benefit from active practice.
+
+- Central mental model:
+- Decisions or scenarios worth practising:
+- Important misconception to test:
+- Transfer task:
+- Suggested design direction:
+
 ## Quiz
 
 Answer these after reading the note.
@@ -107,7 +117,7 @@ For GitHub/code sources, also answer:
 
 - [ ] Do not save
 - [ ] Save as learning note
-- [ ] Practice this
+- [ ] Consider interactive HTML lesson
 - [ ] Consider skill candidate
 
 Review notes:

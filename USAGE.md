@@ -82,6 +82,56 @@ Preview first. Do not save until I approve.
 
 Other agents may not understand Codex `SKILL.md` files natively, but they can still follow the Markdown workflow.
 
+## Create An Interactive HTML Lesson
+
+HTML is an optional practice layer created only after the learning is approved. Save the Markdown note first, or approve the note and HTML lesson together.
+
+Use:
+
+```text
+Use the Second Brain Learning System for this source.
+Create the learning preview first.
+After I approve the note, ask whether I want an interactive HTML lesson.
+Do not create files until I approve the relevant gate.
+```
+
+After saving, you can say:
+
+```text
+Turn this approved learning note into an interactive HTML lesson.
+Use a calm, premium, light-mode, desktop-first design.
+Include applied decisions, explanatory feedback, reflection, a confidence check, and a final transfer quiz.
+Keep it dependency-free and save progress locally.
+```
+
+Optional HTML design input:
+
+```text
+Design inspiration:
+Visual mood:
+Colour preference:
+Desktop or responsive:
+Light or dark mode:
+Desired interactions:
+Public portfolio or private learning:
+```
+
+If the user gives no design direction, default to a calm, premium, light-mode, desktop-first case study.
+
+The standard output location is:
+
+```text
+learning-vault/interactive-lessons/<lesson-slug>/
+```
+
+The HTML lesson should transform selected ideas into practice. It should not reproduce the complete note as decorated text.
+
+See the completed V1 lesson at:
+
+```text
+v1/anthropic-product-judgment/
+```
+
 ## Recommended Source Input
 
 ```text
@@ -129,11 +179,14 @@ Should the explanation be strict, beginner-friendly, or technical?
 
 ## Human Gates
 
-The workflow has two gates:
+The workflow has three independent gates after the preview:
 
 1. **Save gate**: decide whether the preview is worth saving as a Markdown note.
-2. **Skill gate**: decide whether a saved note contains a repeatable workflow worth turning into a skill candidate.
+2. **Interactive lesson gate**: decide whether the saved learning deserves a designed HTML practice experience.
+3. **Skill gate**: decide whether a saved note contains a repeatable workflow worth turning into a skill candidate.
 
 Not every source should be saved.
+
+Not every saved note should become an HTML lesson.
 
 Not every saved note should become a skill.
